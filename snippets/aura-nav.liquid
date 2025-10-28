@@ -1,0 +1,304 @@
+{% comment %}
+  Aura AI Navigation Menu
+  Displays main navigation for the Aura AI brand
+{% endcomment %}
+
+{% if settings.show_aura_nav %}
+<nav class="aura-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a href="{{ routes.root_url }}" class="nav-logo">
+        {% if settings.logo %}
+          <img src="{{ settings.logo | image_url: width: 120 }}" 
+               alt="{{ shop.name }}" 
+               class="logo-img"
+               width="120" 
+               height="auto">
+        {% else %}
+          <span class="nav-title">{{ settings.site_title | default: 'Aura' }}</span>
+        {% endif %}
+      </a>
+    </div>
+    
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a href="{{ routes.root_url }}" 
+           class="nav-link {% if request.page_type == 'index' %}active{% endif %}">
+          Home
+        </a>
+      </li>
+      
+      <li class="nav-item">
+        <a href="/#aura-services" 
+           class="nav-link smooth-scroll">
+          How It Works
+        </a>
+      </li>
+      
+      <li class="nav-item">
+        <a href="/#aura-value-props" 
+           class="nav-link smooth-scroll">
+          Why Aura
+        </a>
+      </li>
+      
+      <li class="nav-item">
+        <a href="/#reviews" 
+           class="nav-link smooth-scroll">
+          Reviews
+        </a>
+      </li>
+      
+      <li class="nav-item">
+        <a href="/#faq" 
+           class="nav-link smooth-scroll">
+          FAQ
+        </a>
+      </li>
+      
+      <li class="nav-item">
+        <button class="nav-link nav-btn-primary add-to-cart-nav" 
+                data-product-handle="minimalist-skincare-routine">
+          Get Your Routine
+        </button>
+      </li>
+      
+      <li class="nav-item nav-cart">
+        <a href="{{ routes.cart_url }}" 
+           class="nav-link cart-link" 
+           id="cart-icon-bubble">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">{{ cart.item_count }}</span>
+        </a>
+      </li>
+    </ul>
+    
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" 
+            aria-expanded="false" 
+            aria-controls="mobile-menu"
+            aria-label="Toggle menu">
+      <span class="hamburger"></span>
+      <span class="hamburger"></span>
+      <span class="hamburger"></span>
+    </button>
+  </div>
+</nav>
+
+<style>
+  .aura-nav {
+    background: rgba(253, 252, 251, 0.98);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .nav-brand .nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--primary, #A78BFA);
+  }
+  
+  .nav-title {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: var(--primary, #A78BFA);
+    letter-spacing: -0.02em;
+  }
+  
+  .logo-img {
+    max-height: 40px;
+    width: auto;
+  }
+  
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .nav-link {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary, #1A1A1A);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+  
+  .nav-link:hover {
+    color: var(--primary, #A78BFA);
+  }
+  
+  .nav-link.active {
+    color: var(--primary, #A78BFA);
+    font-weight: 600;
+  }
+  
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary, #A78BFA);
+  }
+  
+  .nav-btn-primary {
+    background: var(--primary, #A78BFA);
+    color: white !important;
+    padding: 0.625rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+  
+  .nav-btn-primary:hover {
+    background: var(--primary-dark, #7C5CE8);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(167, 139, 250, 0.3);
+  }
+  
+  .cart-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+  }
+  
+  .cart-count {
+    background: var(--secondary, #FF6B93);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.125rem 0.5rem;
+    border-radius: 12px;
+    min-width: 1.25rem;
+    text-align: center;
+  }
+  
+  .mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 0.25rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+  
+  .hamburger {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary, #1A1A1A);
+    transition: all 0.3s ease;
+  }
+  
+  @media (max-width: 968px) {
+    .nav-menu {
+      display: none;
+    }
+    
+    .mobile-menu-toggle {
+      display: flex;
+    }
+    
+    .nav-container {
+      padding: 1rem 1.5rem;
+    }
+  }
+  
+  /* Mobile menu styles would go here */
+</style>
+
+<script>
+  // Smooth scrolling for anchor links
+  document.addEventListener('DOMContentLoaded', function() {
+    const smoothScrollLinks = document.querySelectorAll('.smooth-scroll');
+    smoothScrollLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href.includes('#')) {
+          e.preventDefault();
+          const targetId = href.split('#')[1];
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+    
+    // Add to cart functionality for nav button
+    const addToCartNavBtn = document.querySelector('.add-to-cart-nav');
+    if (addToCartNavBtn) {
+      addToCartNavBtn.addEventListener('click', async function() {
+        const productHandle = this.getAttribute('data-product-handle');
+        
+        try {
+          // Fetch product data
+          const productResponse = await fetch(`/products/${productHandle}.js`);
+          const product = await productResponse.json();
+          
+          // Add to cart
+          const formData = {
+            items: [{
+              id: product.variants[0].id,
+              quantity: 1
+            }]
+          };
+          
+          const cartResponse = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+          });
+          
+          if (cartResponse.ok) {
+            // Redirect to checkout
+            window.location.href = '/checkout';
+          }
+        } catch (error) {
+          console.error('Error adding to cart:', error);
+          alert('Unable to add product to cart. Please try again.');
+        }
+      });
+    }
+    
+    // Cart count update
+    const cartIconBubble = document.getElementById('cart-icon-bubble');
+    if (cartIconBubble) {
+      fetch('/cart.js')
+        .then(response => response.json())
+        .then(cart => {
+          const countElement = cartIconBubble.querySelector('.cart-count');
+          if (countElement) {
+            countElement.textContent = cart.item_count;
+          }
+        });
+    }
+  });
+</script>
+{% endif %}

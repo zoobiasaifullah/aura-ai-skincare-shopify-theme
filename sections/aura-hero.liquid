@@ -1,0 +1,585 @@
+{% liquid
+  assign title = section.settings.title | default: 'Your skin, simplified by science'
+  assign subtitle = section.settings.subtitle | default: 'AI-Powered Skincare, Simplified'
+  assign description = section.settings.description
+  assign cta_primary_text = section.settings.cta_primary_text | default: 'Get AI Analysis'
+  assign cta_primary_link = section.settings.cta_primary_link
+  assign cta_secondary_text = section.settings.cta_secondary_text | default: 'Learn How It Works'
+  assign cta_secondary_link = section.settings.cta_secondary_link
+  assign padding_top = section.settings.padding_top | default: 96
+  assign padding_bottom = section.settings.padding_bottom | default: 128
+%}
+
+<style>
+  .aura-hero {
+    background: linear-gradient(180deg, #FFF9FB 0%, #F8F4FB 100%);
+    padding: {{ padding_top }}px 1.5rem {{ padding_bottom }}px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .aura-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .aura-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 107, 147, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .aura-hero .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-wrapper.no-image {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    text-align: left;
+  }
+
+  .hero-wrapper.no-image .hero-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-image-wrapper {
+    position: relative;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(167, 139, 250, 0.25);
+    object-fit: cover;
+  }
+
+  .hero-image-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-image-badge-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #A78BFA 0%, #FF6B93 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+  }
+
+  .hero-image-badge-text {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1A1A1A;
+  }
+
+  .hero-image-badge-value {
+    font-size: 1.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #A78BFA 0%, #FF6B93 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary, #A78BFA);
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--text-primary, #1A1A1A);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-description {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--text-secondary, #4A5568);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .hero-wrapper.no-image .hero-buttons {
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: var(--primary, #A78BFA);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark, #7C5CE8);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(167, 139, 250, 0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text-primary, #1A1A1A);
+    border: 2px solid var(--gray-300, #D4D4D4);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--primary, #A78BFA);
+    color: var(--primary, #A78BFA);
+    background: rgba(167, 139, 250, 0.05);
+  }
+
+  .hero-trust-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--gray-200, #E5E5E5);
+    margin-top: 2rem;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary, #4A5568);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .trust-item i {
+    color: var(--accent, #5FEACF);
+    font-size: 1.25rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero-wrapper {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    .hero-image-badge {
+      bottom: -10px;
+      right: -10px;
+      padding: 1rem;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+    }
+
+    .hero-description {
+      font-size: 1.125rem;
+    }
+
+    .hero-buttons {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .hero-trust-bar {
+      gap: 1rem;
+    }
+
+    .trust-item {
+      font-size: 0.75rem;
+    }
+  }
+</style>
+
+<section class="aura-hero">
+  <div class="container">
+    <div class="hero-wrapper {% unless section.settings.hero_image %}no-image{% endunless %}">
+      <div class="hero-content">
+        {% if section.settings.show_subtitle %}
+          <div class="hero-subtitle">{{ subtitle }}</div>
+        {% endif %}
+        
+        <h1 class="hero-title">{{ title }}</h1>
+        
+        {% if description != blank %}
+          <p class="hero-description">{{ description }}</p>
+        {% endif %}
+        
+        <div class="hero-buttons">
+          {% if cta_primary_text != blank %}
+            <button class="btn-primary add-to-cart-hero" data-product-handle="minimalist-skincare-routine">
+              <i class="fas fa-camera"></i>
+              {{ cta_primary_text }}
+            </button>
+          {% endif %}
+          
+          {% if cta_secondary_text != blank %}
+            <a href="{{ cta_secondary_link }}" class="btn-outline">
+              <i class="fas fa-play-circle"></i>
+              {{ cta_secondary_text }}
+            </a>
+          {% endif %}
+        </div>
+        
+        {% if section.settings.show_trust_bar %}
+          <div class="hero-trust-bar">
+            {% for block in section.blocks %}
+              {% if block.type == 'trust_item' %}
+                <div class="trust-item">
+                  <i class="fas {{ block.settings.icon }}"></i>
+                  <span>{{ block.settings.text }}</span>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      {% if section.settings.hero_image %}
+        <div class="hero-image-wrapper">
+          <img 
+            src="{{ section.settings.hero_image | image_url: width: 1200 }}" 
+            alt="{{ section.settings.hero_image_alt | default: 'AI Skincare Analysis' }}"
+            class="hero-image"
+            loading="eager"
+          >
+          {% if section.settings.show_badge %}
+            <div class="hero-image-badge">
+              <div class="hero-image-badge-icon">
+                <i class="fas fa-star"></i>
+              </div>
+              <div>
+                <div class="hero-image-badge-text">{{ section.settings.badge_text | default: 'Customer Rating' }}</div>
+                <div class="hero-image-badge-value">{{ section.settings.badge_value | default: '4.9/5' }}</div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Aura Hero",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_subtitle",
+      "label": "Show Subtitle",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "AI-Powered Skincare, Simplified"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Hero Title",
+      "default": "Your skin, simplified by science"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Get a personalized minimalist skincare routine with 2-3 essential products through AI-powered skin analysis."
+    },
+    {
+      "type": "header",
+      "content": "Primary Button"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_text",
+      "label": "Button Text",
+      "default": "Get AI Analysis"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Button"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_text",
+      "label": "Button Text",
+      "default": "Learn How It Works"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Hero Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image",
+      "info": "Optional image to display alongside the hero content. Recommended size: 800x800px"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "Image Alt Text",
+      "default": "AI Skincare Analysis"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show Badge on Image",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "Customer Rating"
+    },
+    {
+      "type": "text",
+      "id": "badge_value",
+      "label": "Badge Value",
+      "default": "4.9/5"
+    },
+    {
+      "type": "header",
+      "content": "Trust Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_bar",
+      "label": "Show Trust Bar",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 128
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Font Awesome Icon Class",
+          "default": "fa-shield-check",
+          "info": "Enter Font Awesome icon class (e.g., fa-shield-check)"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Privacy Protected"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Aura Hero",
+      "blocks": [
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "fa-shield-check",
+            "text": "Privacy Protected"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "fa-microscope",
+            "text": "Dermatology-Backed"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "fa-certificate",
+            "text": "Science-Based AI"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "fa-users",
+            "text": "10,000+ Happy Users"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "fa-leaf",
+            "text": "100% Transparent"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const addToCartHeroBtn = document.querySelector('.add-to-cart-hero');
+    if (addToCartHeroBtn) {
+      addToCartHeroBtn.addEventListener('click', async function() {
+        const productHandle = this.getAttribute('data-product-handle');
+        
+        try {
+          // Fetch product data
+          const productResponse = await fetch(`/products/${productHandle}.js`);
+          const product = await productResponse.json();
+          
+          // Add to cart
+          const formData = {
+            items: [{
+              id: product.variants[0].id,
+              quantity: 1
+            }]
+          };
+          
+          const cartResponse = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+          });
+          
+          if (cartResponse.ok) {
+            // Redirect to checkout
+            window.location.href = '/checkout';
+          }
+        } catch (error) {
+          console.error('Error adding to cart:', error);
+          alert('Unable to add product to cart. Please try again.');
+        }
+      });
+    }
+  });
+</script>

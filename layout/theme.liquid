@@ -27,9 +27,9 @@
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-schemes' -%}
     
-    <!-- Everyday AI Branding -->
+    <!-- Aura AI Skincare Branding -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ 'everyday-ai-branding.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'aura-branding.css' | asset_url }}">
 
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}
@@ -43,10 +43,12 @@
       {{ 'accessibility.skip_to_text' | t }}
     </a>
     
-    {% render 'everyday-ai-nav' %}
+    {% render 'aura-nav' %}
+    {% comment %}
     <div id="header-group">
       {% sections 'header-group' %}
     </div>
+    {% endcomment %}
 
     <script
       src="{{ 'critical.js' | asset_url }}"
@@ -66,9 +68,11 @@
       {{ content_for_layout }}
     </main>
 
-    {% render 'everyday-ai-footer' %}
+    {% render 'aura-footer' %}
     
+    {% comment %}
     {% sections 'footer-group' %}
+    {% endcomment %}
 
     {% render 'search-modal' %}
 

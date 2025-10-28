@@ -8,7 +8,7 @@
     "theme_support_url": "https://support.shopify.com/"
   },
   {
-    "name": "Everyday AI Branding",
+    "name": "Aura AI Branding",
     "settings": [
       {
         "type": "header",
@@ -18,19 +18,19 @@
         "type": "text",
         "id": "site_title",
         "label": "Site Title",
-        "default": "Everyday AI"
+        "default": "Aura"
       },
       {
         "type": "text",
         "id": "site_subtitle",
         "label": "Site Subtitle", 
-        "default": "WITH KEITH WILLIAMS"
+        "default": "AI-Powered Skincare, Simplified"
       },
       {
         "type": "textarea",
         "id": "site_tagline",
         "label": "Site Tagline",
-        "default": "Free Monthly Town Hall • Newark, NJ & Online"
+        "default": "Get your personalized minimalist skincare routine in minutes"
       },
       {
         "type": "header",
@@ -38,52 +38,68 @@
       },
       {
         "type": "checkbox",
-        "id": "show_everyday_ai_nav",
-        "label": "Show Everyday AI Navigation",
+        "id": "show_aura_nav",
+        "label": "Show Aura Navigation",
         "default": true,
-        "info": "Include Home, About Keith, Town Hall, and Shop links"
+        "info": "Include Home, How It Works, Services, and Shop links"
       },
       {
         "type": "url",
-        "id": "town_hall_link", 
-        "label": "Town Hall Link"
+        "id": "how_it_works_link", 
+        "label": "How It Works Link"
       },
       {
         "type": "url",
-        "id": "about_keith_link",
-        "label": "About Keith Link"
+        "id": "services_link",
+        "label": "Services Link"
       },
       {
         "type": "header",
-        "content": "Colors - Everyday AI Palette"
+        "content": "Colors - Aura Sage/Caregiver Palette"
       },
       {
         "type": "color",
         "id": "brand_primary",
-        "label": "Primary (Forest Teal)",
-        "default": "#1d4035"
+        "label": "Primary (Soft Lavender)",
+        "default": "#A78BFA"
+      },
+      {
+        "type": "color", 
+        "id": "brand_secondary",
+        "label": "Secondary (Warm Rose)",
+        "default": "#FF6B93"
       },
       {
         "type": "color", 
         "id": "brand_accent",
-        "label": "Accent (Burnt Sienna)",
-        "default": "#b85a1f"
+        "label": "Accent (Mint Green)",
+        "default": "#5FEACF"
       },
       {
         "type": "color",
         "id": "brand_warm_white", 
         "label": "Background (Warm White)",
-        "default": "#fefdfb"
+        "default": "#FDFCFB"
       },
       {
         "type": "color",
         "id": "brand_cream",
         "label": "Section Background (Cream)",
-        "default": "#f7f5f0"
+        "default": "#FAF9F8"
       },
       {
         "type": "header",
         "content": "Social Media"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url", 
+        "id": "social_facebook_link",
+        "label": "Facebook URL"
       },
       {
         "type": "url",

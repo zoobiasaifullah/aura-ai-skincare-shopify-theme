@@ -1,0 +1,313 @@
+{% liquid
+  assign heading = section.settings.heading | default: 'What Our Clients Say'
+  assign padding_top = section.settings.padding_top | default: 80
+  assign padding_bottom = section.settings.padding_bottom | default: 80
+%}
+
+<style>
+  .aura-reviews {
+    background: transparent !important;
+    background-color: transparent !important;
+    padding: {{ padding_top }}px 1.5rem {{ padding_bottom }}px;
+  }
+
+  .aura-reviews .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .reviews-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .reviews-header h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #374151;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .review-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    border: 2px solid #E5E7EB;
+    box-shadow: 0 2px 8px rgba(167, 139, 250, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .review-card::before {
+    content: '"';
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    font-size: 4rem;
+    font-family: Georgia, serif;
+    color: #A78BFA;
+    opacity: 0.15;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .review-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(167, 139, 250, 0.18);
+    border-color: #A78BFA;
+  }
+
+  .review-rating {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+    color: #F59E0B;
+    position: relative;
+    z-index: 1;
+  }
+
+  .review-rating i {
+    transition: transform 0.3s ease;
+  }
+
+  .review-card:hover .review-rating i {
+    transform: scale(1.1);
+  }
+
+  .review-quote {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: #374151;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .review-author {
+    border-top: 2px solid #F3F4F6;
+    padding-top: 1rem;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .review-author-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #F3F4F6;
+  }
+
+  .review-author-avatar-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #A78BFA 0%, #FF6B93 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1.25rem;
+    border: 3px solid #F3F4F6;
+  }
+
+  .review-author-info {
+    flex: 1;
+  }
+
+  .review-name {
+    font-weight: 700;
+    font-size: 1.0625rem;
+    color: #1F2937;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .review-location {
+    font-size: 0.9375rem;
+    color: #6B7280;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .reviews-header h2 {
+      font-size: 2rem;
+    }
+
+    .reviews-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      padding: 1.5rem;
+    }
+  }
+</style>
+
+<section class="aura-reviews" id="reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <h2>{{ heading }}</h2>
+    </div>
+
+    <div class="reviews-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'review' %}
+          <div class="review-card" {{ block.shopify_attributes }}>
+            {% if block.settings.rating > 0 %}
+              <div class="review-rating">
+                {% for i in (1..block.settings.rating) %}
+                  <i class="fas fa-star"></i>
+                {% endfor %}
+              </div>
+            {% endif %}
+            <blockquote class="review-quote">
+              "{{ block.settings.quote }}"
+            </blockquote>
+            <div class="review-author">
+              {% if block.settings.avatar %}
+                <img 
+                  src="{{ block.settings.avatar | image_url: width: 100 }}" 
+                  alt="{{ block.settings.name }}"
+                  class="review-author-avatar"
+                >
+              {% else %}
+                <div class="review-author-avatar-placeholder">
+                  {{ block.settings.name | slice: 0 }}
+                </div>
+              {% endif %}
+              <div class="review-author-info">
+                <p class="review-name">{{ block.settings.name }}</p>
+                <p class="review-location">{{ block.settings.location }}</p>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Aura Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Our Clients Say"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer Name",
+          "default": "Sarah M."
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Location",
+          "default": "Los Angeles, CA"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Customer Photo",
+          "info": "Optional customer photo. If not provided, will show initial letter"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Rating (Stars)",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review Quote",
+          "default": "Finally, a skincare routine that actually works! Aura's AI nailed my skin type and the 3 products recommended have completely transformed my complexion."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Aura Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "name": "Sarah M.",
+            "location": "Los Angeles, CA",
+            "rating": 5,
+            "quote": "Finally, a skincare routine that actually works! Aura's AI nailed my skin type and the 3 products recommended have completely transformed my complexion. No more wasting money on products that don't work."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "James T.",
+            "location": "Austin, TX",
+            "rating": 5,
+            "quote": "As a guy who knew nothing about skincare, Aura made it so simple. The quiz was quick, the analysis was spot-on, and now I have clear skin for the first time in years. Game changer!"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "Priya K.",
+            "location": "New York, NY",
+            "rating": 5,
+            "quote": "I love how transparent everything is. Seeing all the ingredients and knowing exactly what I'm putting on my face gives me so much confidence. Plus, only 2 products? My routine has never been easier!"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

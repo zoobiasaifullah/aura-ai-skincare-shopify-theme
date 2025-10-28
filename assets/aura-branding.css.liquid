@@ -1,29 +1,57 @@
 /* ============================================
-   EVERYDAY AI - SHOPIFY THEME BRANDING
-   Design System: Modern, Professional, Trust-Building
+   AURA - AI-POWERED SKINCARE SHOPIFY THEME
+   Design System: Sage/Caregiver Archetype
    ============================================ */
 
 /* === CSS CUSTOM PROPERTIES === */
 :root {
-    /* Color System - Explorer/Sage Palette: Earthy, Natural, Grounded */
-    --primary: {{ settings.brand_primary | default: '#1d4035' }};
-    --primary-dark: #143028;
-    --primary-light: #2c5f4f;
-    --secondary: #2d2d2d;        /* Warm charcoal - not harsh black */
-    --accent: {{ settings.brand_accent | default: '#b85a1f' }};
-    --success: #6b9b37;
-    --warning: #e5a845;
+    /* Aura Brand Colors - Soft, Scientific, Caring */
+    /* Primary - Soft Lavender (Wisdom, Science, Calm) */
+    --primary: {{ settings.brand_primary | default: '#A78BFA' }};
+    --primary-dark: #7C5CE8;
+    --primary-light: #D4C5FF;
+    --lavender-500: #A78BFA;
+    --lavender-600: #9371F5;
+    --lavender-700: #7C5CE8;
     
-    /* Neutrals - Warm, Natural */
-    /* Background Colors */
-    --background: {{ settings.brand_warm_white | default: '#fefdfb' }};
-    --surface: {{ settings.brand_cream | default: '#f7f5f0' }};
-    --sand: #e8e4dc;
-    --stone: #d1cbc1;
-    --gray-600: #4a4a4a;         /* Darker for better contrast */
-    --gray-700: #333;            /* Darker for better contrast */
-    --gray-800: #2d2d2d;
-    --gray-900: #1a1a1a;
+    /* Secondary - Warm Rose (Care, Gentle, Skin) */
+    --secondary: {{ settings.brand_secondary | default: '#FF6B93' }};
+    --secondary-dark: #F03E6D;
+    --secondary-light: #FFA8BF;
+    --rose-500: #FF6B93;
+    --rose-600: #FA5280;
+    --rose-700: #F03E6D;
+    
+    /* Accent - Mint Green (Fresh, Clean, Natural) */
+    --accent: {{ settings.brand_accent | default: '#5FEACF' }};
+    --accent-dark: #14B8A6;
+    --accent-light: #99F6E0;
+    --mint-300: #5FEACF;
+    --mint-500: #14B8A6;
+    --mint-600: #0D9488;
+    
+    /* Text Colors */
+    --text-primary: #1A1A1A;
+    --text-secondary: #4A5568;
+    --text-muted: #718096;
+    
+    /* Background Colors - Soft, Warm, Breathable */
+    --background: {{ settings.brand_warm_white | default: '#FDFCFB' }};
+    --surface: {{ settings.brand_cream | default: '#FAF9F8' }};
+    --warm-white: #FDFCFB;
+    --off-white: #FAF9F8;
+    
+    /* Neutrals */
+    --gray-50: #FAFAFA;
+    --gray-100: #F5F5F5;
+    --gray-200: #E5E5E5;
+    --gray-300: #D4D4D4;
+    --gray-400: #A3A3A3;
+    --gray-500: #737373;
+    --gray-600: #525252;
+    --gray-700: #404040;
+    --gray-800: #262626;
+    --gray-900: #1A1A1A;
     
     /* Typography */
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -46,7 +74,7 @@
 /* Override Shopify's default colors with our brand palette */
 body {
     font-family: var(--font-sans);
-    color: var(--secondary);
+    color: var(--text-primary);
     line-height: 1.7;
     background: var(--warm-white);
     -webkit-font-smoothing: antialiased;
@@ -55,12 +83,12 @@ body {
 
 /* === ENHANCED NAVIGATION === */
 .header {
-    background: rgba(254, 253, 251, 0.95) !important;
+    background: rgba(253, 252, 251, 0.95) !important;
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--sand);
+    border-bottom: 1px solid var(--gray-200);
 }
 
-/* Logo Enhancement for Everyday AI */
+/* Logo Enhancement for Aura */
 .header__logo .logo {
     text-decoration: none;
     display: flex;
@@ -82,7 +110,7 @@ body {
 .logo-sub {
     font-size: 0.625rem;
     font-weight: 600;
-    color: var(--primary);
+    color: var(--text-secondary);
     letter-spacing: 0.15em;
     text-transform: uppercase;
     line-height: 1;
@@ -90,13 +118,13 @@ body {
     margin-top: 0.125rem;
 }
 
-.header__logo .logo:hover .logo-main,
-.header__logo .logo:hover .logo-sub {
-    color: var(--accent);
+.header__logo .logo:hover .logo-main {
+    color: var(--secondary);
 }
 
 .header__logo .logo:hover .logo-sub {
     opacity: 1;
+    color: var(--accent);
 }
 
 /* Navigation Links */
@@ -360,6 +388,39 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
+/* === AURA SECTION BACKGROUND OVERRIDES === */
+/* Force all Aura custom sections to have transparent backgrounds */
+.shopify-section .section-background {
+    background: transparent !important;
+}
+
+.shopify-section .section {
+    background: transparent !important;
+}
+
+.shopify-section[class*="color-"] {
+    background: transparent !important;
+}
+
+/* Override any color scheme backgrounds for Aura sections */
+.shopify-section .aura-value-props,
+.shopify-section .aura-reviews,
+.shopify-section .aura-faq,
+.shopify-section .aura-services,
+.shopify-section .aura-hero {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Ensure the wrapper div also transparent */
+.shopify-section .aura-value-props .container,
+.shopify-section .aura-reviews .container,
+.shopify-section .aura-faq .container,
+.shopify-section .aura-services .container,
+.shopify-section .aura-hero .container {
+    background: transparent !important;
+}
+
 /* === PRINT STYLES === */
 @media print {
     .header,
@@ -371,5 +432,142 @@ h1, h2, h3, h4, h5, h6 {
     body {
         background: white !important;
         color: black !important;
+    }
+}
+
+/* === ICON UTILITIES === */
+.icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.icon-badge.gradient-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 20px rgba(167, 139, 250, 0.3);
+}
+
+.icon-badge.gradient-secondary {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 20px rgba(255, 107, 147, 0.3);
+}
+
+.icon-badge.gradient-accent {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 20px rgba(95, 234, 207, 0.3);
+}
+
+/* === DECORATIVE ELEMENTS === */
+.floating-decoration {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.6;
+    filter: blur(60px);
+}
+
+.floating-decoration.lavender {
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.2) 0%, transparent 70%);
+}
+
+.floating-decoration.rose {
+    background: radial-gradient(circle, rgba(255, 107, 147, 0.15) 0%, transparent 70%);
+}
+
+.floating-decoration.mint {
+    background: radial-gradient(circle, rgba(95, 234, 207, 0.15) 0%, transparent 70%);
+}
+
+/* === IMAGE PLACEHOLDER UTILITIES === */
+.image-placeholder {
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.1) 0%, rgba(255, 107, 147, 0.1) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-placeholder::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 70%
+    );
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+/* === ENHANCED BUTTON ICONS === */
+.btn-primary i,
+.btn-outline i,
+.nav-btn-primary i {
+    margin-right: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-primary:hover i,
+.btn-outline:hover i {
+    transform: translateX(4px);
+}
+
+/* === ANIMATED CHECK MARKS === */
+.feature-check {
+    color: var(--accent);
+    font-size: 1.125rem;
+    animation: checkPop 0.5s ease-out;
+}
+
+@keyframes checkPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* === STAR RATING ANIMATIONS === */
+.review-rating i {
+    display: inline-block;
+    animation: starGlow 2s ease-in-out infinite;
+    animation-delay: calc(var(--star-index) * 0.1s);
+}
+
+@keyframes starGlow {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.3);
     }
 }

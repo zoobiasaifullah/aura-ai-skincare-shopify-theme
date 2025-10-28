@@ -1,159 +1,276 @@
 {
   "sections": {
-    "everyday_ai_hero": {
-      "type": "everyday-ai-hero",
+    "aura_hero": {
+      "type": "aura-hero",
       "settings": {
-        "title": "Everyday AI",
-        "subtitle": "Free Monthly Town Hall • Newark, NJ & Online",
-        "description": "Monthly discussions about AI's real impact. No hype. No doom. Just practical insights from someone who's navigated every tech cycle since 1982.",
-        "keith_tagline": "I'm Keith Williams—43 years building software, now directing NJIT's Enterprise AI program.",
-        "primary_button_text": "Join the Conversation",
-        "primary_button_link": "#town-hall",
-        "secondary_button_text": "Shop Merch",
-        "secondary_button_link": "/collections/all",
-        "logo_image": "",
-        "background_color": "var(--warm-white)",
+        "show_subtitle": false,
+        "subtitle": "",
+        "title": "Your Skin, Simplified by Science",
+        "description": "AI-powered skin analysis meets personalized care. Take a selfie, answer a few questions, and get a minimalist routine with 2–3 essential products from our curated, ingredient-transparent catalog.",
+        "cta_primary_text": "Start Your Skin Analysis",
+        "cta_primary_link": "#contact",
+        "cta_secondary_text": "See How It Works",
+        "cta_secondary_link": "#services",
+        "show_trust_bar": true,
         "padding_top": 96,
         "padding_bottom": 128
-      }
-    },
-    "about_keith": {
-      "type": "about-keith",
-      "settings": {
-        "badge_text": "Meet Keith Williams",
-        "title": "43 Years Building Software, Now Directing AI's Future",
-        "description": "From debugging assembly code in 1982 to directing NJIT's Enterprise AI program today. I've seen every tech revolution—and this one's different.",
-        "credential_years": "43",
-        "credential_years_label": "Years in Tech",
-        "credential_students": "500+", 
-        "credential_students_label": "Students Taught",
-        "credential_companies": "50+",
-        "credential_companies_label": "Companies Consulted",
-        "credential_talks": "100+",
-        "credential_talks_label": "Speaking Events",
-        "profile_image": "",
-        "background_color": "var(--cream)",
-        "padding_top": 80,
-        "padding_bottom": 80
-      }
-    },
-    "town_hall_info": {
-      "type": "town-hall-info",
+      },
       "blocks": {
-        "feature_1": {
-          "type": "feature",
+        "trust_1": {
+          "type": "trust_item",
           "settings": {
-            "icon": "fas fa-calendar-check",
-            "title": "Monthly Town Halls",
-            "description": "First Tuesday of every month. Free for everyone. Real conversations about AI's impact on your work and life."
+            "icon": "fa-shield-check",
+            "text": "Privacy Protected"
           }
         },
-        "feature_2": {
-          "type": "feature", 
+        "trust_2": {
+          "type": "trust_item",
           "settings": {
-            "icon": "fas fa-users",
-            "title": "Community Focused",
-            "description": "No products to sell, no agenda except truth. Join business leaders, students, and curious minds exploring AI together."
+            "icon": "fa-microscope",
+            "text": "Dermatology-Backed"
           }
         },
-        "feature_3": {
-          "type": "feature",
+        "trust_3": {
+          "type": "trust_item",
           "settings": {
-            "icon": "fas fa-lightbulb",
-            "title": "Practical Insights",
-            "description": "Skip the hype and doom. Get actionable insights from someone who's navigated every tech transformation since 1982."
+            "icon": "fa-certificate",
+            "text": "Science-Based AI"
+          }
+        },
+        "trust_4": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "fa-users",
+            "text": "10,000+ Happy Users"
+          }
+        },
+        "trust_5": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "fa-leaf",
+            "text": "100% Transparent"
           }
         }
       },
-      "block_order": ["feature_1", "feature_2", "feature_3"],
+      "block_order": ["trust_1", "trust_2", "trust_3", "trust_4", "trust_5"]
+    },
+    "aura_value_props": {
+      "type": "aura-value-props",
       "settings": {
-        "badge_text": "What We Do",
-        "title": "Real Talk About AI's Transformation",
-        "description": "Monthly meetups where we cut through the noise and have honest conversations about what AI really means for work, business, and life.",
-        "background_color": "white",
+        "heading": "Why Choose Aura for Your Skincare",
+        "subheading": "",
         "padding_top": 80,
         "padding_bottom": 80
-      }
-    },
-    "merch_preview": {
-      "type": "product-list",
+      },
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "static": true,
+        "value_1": {
+          "type": "value_prop",
           "settings": {
-            "content_direction": "row",
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end"
-          },
-          "blocks": {
-            "header_text": {
-              "type": "_product-list-text",
-              "settings": {
-                "text": "<h2>Everyday AI Merch</h2>",
-                "type_preset": "h2"
-              }
-            },
-            "view_all_button": {
-              "type": "_product-list-button", 
-              "settings": {
-                "label": "Shop All Merch",
-                "link": "/collections/all",
-                "style_class": "button-secondary"
-              }
-            }
-          },
-          "block_order": ["header_text", "view_all_button"]
+            "title": "Dermatology-Backed AI",
+            "description": "Our AI is trained on thousands of dermatology cases and validated by skincare experts. Get recommendations you can trust, backed by real science—not marketing hype.",
+            "icon": "fa-microscope",
+            "icon_color": "lavender"
+          }
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "static": true,
-          "blocks": {
-            "product_image": {
-              "type": "_product-card-gallery"
-            },
-            "product_title": {
-              "type": "product-title"
-            },
-            "product_price": {
-              "type": "price"
-            }
-          },
-          "block_order": ["product_image", "product_title", "product_price"]
+        "value_2": {
+          "type": "value_prop",
+          "settings": {
+            "title": "Carefully Curated Products",
+            "description": "Every product in our catalog is hand-selected and rigorously vetted for quality, efficacy, and safety. Only the best, most trusted brands with proven ingredients make the cut.",
+            "icon": "fa-check-circle",
+            "icon_color": "mint"
+          }
+        },
+        "value_3": {
+          "type": "value_prop",
+          "settings": {
+            "title": "Less is More Philosophy",
+            "description": "Your skin doesn't need 10 products. Our minimalist approach focuses on 2–3 essentials that work together perfectly. Save time, save money, see better results.",
+            "icon": "fa-star",
+            "icon_color": "rose"
+          }
         }
       },
-      "block_order": [],
-      "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "max_products": 4,
-        "columns": 4,
-        "mobile_columns": "2",
-        "section_width": "page-width",
-        "color_scheme": "scheme-1",
-        "padding-block-start": 80,
-        "padding-block-end": 80
-      }
+      "block_order": ["value_1", "value_2", "value_3"]
     },
-    "newsletter_signup": {
-      "type": "newsletter-signup",
+    "aura_services": {
+      "type": "aura-services",
       "settings": {
-        "badge_text": "Stay Connected",
-        "title": "Get Town Hall Updates",
-        "description": "Never miss a session. Get monthly reminders, topic previews, and exclusive insights delivered to your inbox.",
-        "button_text": "Subscribe Now",
-        "background_color": "var(--primary)",
-        "text_color": "var(--warm-white)",
-        "padding_top": 96,
-        "padding_bottom": 96
-      }
+        "heading": "Your Path to Perfect Skin in 3 Simple Steps",
+        "subheading": "From selfie to personalized routine in minutes—skincare made simple.",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "service_1": {
+          "type": "service",
+          "settings": {
+            "title": "AI Skin Analysis",
+            "badge": "Most Popular",
+            "icon": "fa-camera",
+            "icon_color": "lavender",
+            "price": "$20",
+            "price_period": "one-time payment",
+            "description": "Upload a selfie and let our advanced AI analyze your skin in seconds. Get accurate insights on skin type, concerns, texture, and problem areas.",
+            "feature_1": "Instant skin type detection",
+            "feature_2": "Identifies skin concerns & problem areas",
+            "feature_3": "Texture & tone analysis",
+            "feature_4": "Hydration & oiliness assessment",
+            "feature_5": "Privacy-first: your photos stay secure",
+            "cta_text": "Get AI Analysis",
+            "product_handle": "ai-skin-analysis"
+          }
+        },
+        "service_2": {
+          "type": "service",
+          "settings": {
+            "title": "Personalized Smart Quiz",
+            "icon": "fa-clipboard-list",
+            "icon_color": "rose",
+            "price": "Free",
+            "price_period": "get started now",
+            "description": "Answer a few simple questions about your lifestyle, preferences, and skin goals. Our smart algorithm combines your quiz results with AI analysis for perfectly tailored recommendations.",
+            "feature_1": "Questions about lifestyle & environment",
+            "feature_2": "Budget & product preferences",
+            "feature_3": "Skin goals & sensitivities",
+            "feature_4": "Ingredient preferences & allergies",
+            "feature_5": "Takes just 2 minutes to complete",
+            "cta_text": "Start Free Quiz",
+            "product_handle": "smart-skincare-quiz"
+          }
+        },
+        "service_3": {
+          "type": "service",
+          "settings": {
+            "title": "Your Minimalist Routine",
+            "icon": "fa-spa",
+            "icon_color": "mint",
+            "price": "$50",
+            "price_period": "complete package",
+            "description": "No more confusion. Get a personalized routine with just 2–3 essential products from our curated catalog. Every product is ingredient-transparent, science-backed, and perfect for your unique skin.",
+            "feature_1": "Only 2-3 essential products recommended",
+            "feature_2": "Curated from trusted, vetted brands",
+            "feature_3": "Complete ingredient transparency",
+            "feature_4": "Science-backed formulations",
+            "feature_5": "Easy-to-follow routine instructions",
+            "cta_text": "Get My Routine",
+            "product_handle": "minimalist-skincare-routine"
+          }
+        }
+      },
+      "block_order": ["service_1", "service_2", "service_3"]
+    },
+    "aura_reviews": {
+      "type": "aura-reviews",
+      "settings": {
+        "heading": "What Our Clients Say",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "name": "Sarah M.",
+            "location": "Los Angeles, CA",
+            "rating": 5,
+            "quote": "Finally, a skincare routine that actually works! Aura's AI nailed my skin type and the 3 products recommended have completely transformed my complexion. No more wasting money on products that don't work."
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "name": "James T.",
+            "location": "Austin, TX",
+            "rating": 5,
+            "quote": "As a guy who knew nothing about skincare, Aura made it so simple. The quiz was quick, the analysis was spot-on, and now I have clear skin for the first time in years. Game changer!"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "name": "Priya K.",
+            "location": "New York, NY",
+            "rating": 5,
+            "quote": "I love how transparent everything is. Seeing all the ingredients and knowing exactly what I'm putting on my face gives me so much confidence. Plus, only 2 products? My routine has never been easier!"
+          }
+        }
+      },
+      "block_order": ["review_1", "review_2", "review_3"]
+    },
+    "aura_faq": {
+      "type": "aura-faq",
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does the AI skin analysis work?",
+            "answer": "<p>Simply upload a clear selfie and our AI analyzes your skin using advanced computer vision and dermatology-backed algorithms. It identifies your skin type, texture, problem areas, and specific concerns like acne, dryness, or sensitivity.</p><p>The AI examines over 100 different facial features including pore size, fine lines, pigmentation patterns, redness levels, and hydration indicators. It then cross-references these findings with a database of thousands of dermatology cases to provide accurate, personalized insights.</p><p>The entire analysis takes just seconds and is completely private—your photos are encrypted end-to-end and never shared with third parties.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Why only 2-3 products? Isn't more better?",
+            "answer": "<p>Actually, no! Most people use way too many products, which can irritate skin, disrupt the skin barrier, and waste money on unnecessary steps. Your skin needs just a few high-quality essentials that work together effectively.</p><p>Our minimalist approach is grounded in dermatology research showing that simpler routines often produce better results. We focus on what truly matters: cleanse (remove dirt and impurities), treat (address specific concerns with targeted actives), and protect (shield from environmental damage).</p><p>By eliminating redundant products and potential irritants, your skin can focus on healing and maintaining balance. Simple, effective, and backed by science—not marketing hype.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How are products selected for the recommendations?",
+            "answer": "<p>Every product in our catalog goes through a rigorous 5-step vetting process by our team of skincare experts and dermatology consultants. We evaluate ingredient quality, clinical evidence, brand reputation, user reviews, and manufacturing standards.</p><p>We prioritize ingredient transparency, proven efficacy, safety profiles, and ethical sourcing. Products must meet strict criteria: no harmful additives, clear ingredient lists, third-party testing, and demonstrated results in clinical or real-world use.</p><p>Our AI then matches you with products that fit your specific skin type, concerns, budget, ingredient preferences, and any sensitivities or allergies. You'll only see options that are right for YOUR unique skin—never generic recommendations.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is the skin analysis really free?",
+            "answer": "<p>Yes, completely free! Upload your selfie, take the 2-minute quiz, and get your personalized routine recommendation at no cost. No credit card required, no hidden fees, no trial period that converts to paid. We believe everyone deserves access to personalized skincare recommendations, so the analysis is always free.</p><p>Our mission is to democratize skincare expertise. While dermatologist consultations can cost hundreds of dollars, we're making professional-grade skin analysis accessible to everyone regardless of budget. You'll receive the same quality insights and product recommendations whether you're a free user or subscribe to Aura Plus.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I see all the ingredients before buying?",
+            "answer": "<p>Absolutely! Ingredient transparency is one of our core values and a key part of what makes Aura different. Every product recommendation shows the complete ingredient list with detailed explanations of what each ingredient does and why it's included in the formulation.</p><p>You'll see information about active ingredients (the ones that treat specific concerns), inactive ingredients (preservatives, stabilizers, texture enhancers), potential allergens, and any common irritants. We also flag ingredients that may be problematic for certain skin types or conditions.</p><p>No mystery chemicals, no hidden additives, no greenwashing—just total clarity about what you're putting on your skin so you can make informed decisions.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if the recommended products don't work for me?",
+            "answer": "<p>Skin is unique and sometimes needs adjustments—that's completely normal! Skincare is not one-size-fits-all, and factors like weather changes, hormones, stress, and lifestyle can all affect how your skin responds to products.</p><p>If you're not seeing the results you expected or experience any irritation, you can easily retake the quiz or upload a new selfie to update your skin analysis at any time. Our AI learns from your feedback and adapts to provide more accurate recommendations based on your experiences.</p><p>We recommend giving any new routine at least 4-6 weeks for your skin to adjust and show improvements, as that's typically how long it takes for cell turnover. However, if you notice immediate irritation or worsening concerns, update your profile right away.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is my photo and data secure?",
+            "answer": "<p>Your privacy and data security are our top priorities. All photos are encrypted using industry-standard AES-256 encryption during upload, processing, and storage. Your selfies are transmitted over secure HTTPS connections and processed on servers with bank-level security protocols.</p><p>We never share, sell, or use your data for advertising purposes. Your photos are used exclusively for your personal skin analysis and are stored in compliance with GDPR, CCPA, and other privacy regulations. Our servers are hosted in secure, certified data centers with 24/7 monitoring.</p><p>You maintain full control: you can view, download, or permanently delete your data anytime from your account settings. When you delete your photos, they're completely removed from our systems within 30 days.</p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need to buy products through Aura?",
+            "answer": "<p>Not at all! Your personalized routine recommendations are completely free, and you can purchase the products wherever you prefer—whether that's your local drugstore, favorite online retailer, or directly from the brand. We're here to guide you, not lock you into any purchase platform.</p><p>That said, we do offer convenient affiliate links to trusted retailers like Amazon, Sephora, Ulta, and brand websites for your recommended products. These links help support Aura at no extra cost to you, and we only partner with reputable sellers to ensure you receive authentic products.</p><p>We're compensated through affiliate partnerships when you purchase through our links, which helps us keep the skin analysis free for everyone. But our product recommendations are never influenced by commissions—we only recommend what's truly best for your skin.</p>"
+          }
+        }
+      },
+      "block_order": ["faq_1", "faq_2", "faq_3", "faq_4", "faq_5", "faq_6", "faq_7", "faq_8"]
     }
   },
   "order": [
-    "everyday_ai_hero",
-    "about_keith", 
-    "town_hall_info",
-    "merch_preview",
-    "newsletter_signup"
+    "aura_hero",
+    "aura_value_props", 
+    "aura_services",
+    "aura_reviews",
+    "aura_faq"
   ]
 }
