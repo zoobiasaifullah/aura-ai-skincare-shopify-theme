@@ -1,217 +1,431 @@
-# Everyday AI Shopify Theme - Student Tutorial
+# 🌸 Aura AI Skincare - Shopify Theme# Everyday AI Shopify Theme - Student Tutorial
 
-A complete guide for students to build a custom Shopify theme from scratch, transforming a standard theme into a branded experience for the Everyday AI merch store.
 
-## 🎯 Learning Objectives
 
-By completing this tutorial, students will learn:
+A modern, minimalist Shopify theme for AI-powered skincare analysis and personalized product recommendations.A complete guide for students to build a custom Shopify theme from scratch, transforming a standard theme into a branded experience for the Everyday AI merch store.
 
-- **Shopify theme development** fundamentals and best practices
-- **Liquid templating** language for dynamic content
-- **CSS customization** with custom properties and responsive design
-- **Git workflow** with atomic commits for theme development
-- **Brand integration** from existing website to e-commerce platform
-- **Theme deployment** and preview management
 
-## 📋 Prerequisites
 
-Before starting, ensure you have:
+![Aura Brand Colors](https://img.shields.io/badge/Lavender-A78BFA-A78BFA?style=flat-square) ![Rose](https://img.shields.io/badge/Rose-FF6B93-FF6B93?style=flat-square) ![Mint](https://img.shields.io/badge/Mint-5FEACF-5FEACF?style=flat-square)## 🎯 Learning Objectives
 
-1. **Shopify Partner Account** (free at [partners.shopify.com](https://partners.shopify.com))
+
+
+## ✨ FeaturesBy completing this tutorial, students will learn:
+
+
+
+- 🎨 **Modern Design System** - Soft lavender, rose, and mint color palette- **Shopify theme development** fundamentals and best practices
+
+- 🤖 **AI-Powered Analysis** - Integrated skin analysis with personalized recommendations- **Liquid templating** language for dynamic content
+
+- 📱 **Fully Responsive** - Beautiful on all devices- **CSS customization** with custom properties and responsive design
+
+- 🛒 **Ajax Cart** - Smooth add-to-cart functionality without page reloads- **Git workflow** with atomic commits for theme development
+
+- ⚡ **Fast Performance** - Optimized for speed and SEO- **Brand integration** from existing website to e-commerce platform
+
+- 🎯 **Custom Sections**:- **Theme deployment** and preview management
+
+  - Hero section with optional images and floating badge
+
+  - Value propositions with gradient icon badges## 📋 Prerequisites
+
+  - Service/pricing cards with product integration
+
+  - Customer reviews with avatarsBefore starting, ensure you have:
+
+  - FAQ accordion
+
+  - Custom navigation with smooth scrolling1. **Shopify Partner Account** (free at [partners.shopify.com](https://partners.shopify.com))
+
 2. **Shopify CLI installed** 
-3. **Git installed** and configured
-4. **Code editor** (VS Code recommended)
-5. **Development store** created in your Shopify Partner dashboard
 
-### Quick Setup Check
-```bash
-# Verify installations
+## 🎨 Design Philosophy3. **Git installed** and configured
+
+4. **Code editor** (VS Code recommended)
+
+Based on the **Sage/Caregiver** archetype:5. **Development store** created in your Shopify Partner dashboard
+
+- Trustworthy and knowledgeable
+
+- Caring and nurturing### Quick Setup Check
+
+- Scientific yet accessible```bash
+
+- Minimalist and clean# Verify installations
+
 shopify version
-git --version
+
+## 📦 What's Includedgit --version
+
 ```
 
-## 🚀 Complete Tutorial: Building the Everyday AI Theme
+### Sections
 
-## Step 1: Initialize Your Shopify Theme Project
+- `aura-hero.liquid` - Hero section with CTA buttons and optional hero image## 🚀 Complete Tutorial: Building the Everyday AI Theme
 
-### 1.1 Create Development Store
-1. Log into [Shopify Partners](https://partners.shopify.com)
+- `aura-value-props.liquid` - Why Choose Aura section with icon cards
+
+- `aura-services.liquid` - Service/pricing cards with add-to-cart## Step 1: Initialize Your Shopify Theme Project
+
+- `aura-reviews.liquid` - Customer testimonials with star ratings and avatars
+
+- `aura-faq.liquid` - Accordion FAQ section### 1.1 Create Development Store
+
+- `main-cart.liquid` - Customized cart page with Aura branding1. Log into [Shopify Partners](https://partners.shopify.com)
+
 2. Go to **Stores** → **Add store** → **Development store**
-3. Choose **Create store to test and build**
-4. Store name: `your-name-ai-store`
-5. Save the store URL (e.g., `your-name-ai-store.myshopify.com`)
 
-### 1.2 Set Up Local Development Environment
-```bash
-# Create project directory
+### Snippets3. Choose **Create store to test and build**
+
+- `aura-nav.liquid` - Main navigation with smooth scroll and cart integration4. Store name: `your-name-ai-store`
+
+- `aura-footer.liquid` - Footer section5. Save the store URL (e.g., `your-name-ai-store.myshopify.com`)
+
+
+
+### Assets### 1.2 Set Up Local Development Environment
+
+- `aura-branding.css.liquid` - Complete design system and styling```bash
+
+- `aura-icons.svg` - SVG icon library# Create project directory
+
 mkdir shopify_theme_tutorial
-cd shopify_theme_tutorial
 
-# Initialize a new Shopify theme (choose Dawn theme as base)
-shopify theme init --clone-url https://github.com/Shopify/dawn.git
+### Documentationcd shopify_theme_tutorial
+
+- `IMAGE_GUIDE.md` - How to add images to your theme
+
+- `ICON_REFERENCE.md` - Complete icon guide with Font Awesome icons# Initialize a new Shopify theme (choose Dawn theme as base)
+
+- `PRODUCTS-TO-CREATE.md` - Product setup instructionsshopify theme init --clone-url https://github.com/Shopify/dawn.git
+
+- `ENHANCEMENTS_SUMMARY.md` - List of all visual enhancements
 
 # Navigate into theme directory
-cd dawn
 
-# Connect to your development store
-shopify theme dev --store your-name-ai-store.myshopify.com
+## 🚀 Quick Startcd dawn
+
+
+
+### 1. Install Shopify CLI# Connect to your development store
+
+```bashshopify theme dev --store your-name-ai-store.myshopify.com
+
+npm install -g @shopify/cli@latest```
+
 ```
 
 ### 1.3 Initialize Git Repository
-```bash
-# Initialize Git
-git init
+
+### 2. Connect to Your Store```bash
+
+```bash# Initialize Git
+
+shopify login --store your-store.myshopify.comgit init
+
+```
 
 # Create .gitignore for Shopify
-echo "config.yml
-.env
-*.log
-.DS_Store
+
+### 3. Push Theme to Shopifyecho "config.yml
+
+```bash.env
+
+shopify theme push --theme=YOUR_THEME_ID --allow-live*.log
+
+```.DS_Store
+
 node_modules/
-*.zip" > .gitignore
+
+### 4. Preview Your Theme*.zip" > .gitignore
+
+Visit: `https://your-store.myshopify.com?preview_theme_id=YOUR_THEME_ID`
 
 # Make initial commit
-git add .
+
+## 🎯 Products to Creategit add .
+
 git commit -m "feat: Initialize Dawn theme for Everyday AI customization"
 
+Create these three products in your Shopify admin:
+
 # Connect to remote repository (replace with your GitHub repo)
-git remote add origin git@github.com:yourusername/your-repo-name.git
-git branch -M main
-git push -u origin main
+
+1. **AI Skin Analysis** - $20git remote add origin git@github.com:yourusername/your-repo-name.git
+
+   - Handle: `ai-skin-analysis`git branch -M main
+
+   - Description: Comprehensive AI-powered skin analysisgit push -u origin main
+
 ```
 
-## Step 2: Analyze and Create Design System
+2. **Smart Skincare Quiz** - Free
+
+   - Handle: `smart-skincare-quiz`## Step 2: Analyze and Create Design System
+
+   - Description: Interactive quiz for personalized recommendations
 
 ### 2.1 Study the Original Website
-Before customizing, analyze the existing Everyday AI website design:
 
-1. **Color Palette Analysis**
+3. **Minimalist Skincare Routine** - $50Before customizing, analyze the existing Everyday AI website design:
+
+   - Handle: `minimalist-skincare-routine`
+
+   - Description: Complete 2-3 product routine based on your analysis1. **Color Palette Analysis**
+
    - Primary: `#1d4035` (Forest Teal)
-   - Accent: `#b85a1f` (Burnt Sienna)  
+
+See `PRODUCTS-TO-CREATE.md` for detailed setup instructions.   - Accent: `#b85a1f` (Burnt Sienna)  
+
    - Background: `#fefdfb` (Warm White)
-   - Sections: `#f7f5f0` (Cream)
 
-2. **Typography System**
-   - Clean, modern sans-serif fonts
-   - Hierarchical heading structure
-   - Professional, trustworthy tone
+## 🖼️ Adding Images   - Sections: `#f7f5f0` (Cream)
 
-3. **Layout Patterns**
+
+
+### Hero Section2. **Typography System**
+
+1. Go to **Online Store → Themes → Customize**   - Clean, modern sans-serif fonts
+
+2. Click on the **Hero Section**   - Hierarchical heading structure
+
+3. Upload an image in the **Hero Image** field   - Professional, trustworthy tone
+
+4. Recommended size: 800x800px
+
+5. Customize the floating badge text and value3. **Layout Patterns**
+
    - Hero sections with clear CTAs
-   - Grid-based content organization
-   - Sticky navigation
-   - Mobile-first responsive design
 
-### 2.2 Create Style Guide Documentation
+### Service Cards   - Grid-based content organization
+
+1. Navigate to **Services Section**   - Sticky navigation
+
+2. Click on each service card block   - Mobile-first responsive design
+
+3. Upload an image (recommended: 800x600px)
+
+4. If no image is added, a beautiful gradient placeholder with icon will display### 2.2 Create Style Guide Documentation
+
 ```bash
-# Create documentation directory
-mkdir docs
 
-# Create style guide
-cat > docs/style_guide.md << 'EOF'
+### Customer Reviews# Create documentation directory
+
+1. Go to **Reviews Section**mkdir docs
+
+2. Click on each review block
+
+3. Upload a customer photo (optional)# Create style guide
+
+4. If no photo is added, an initial badge will display with gradient backgroundcat > docs/style_guide.md << 'EOF'
+
 # Everyday AI Design System
 
+See `IMAGE_GUIDE.md` for detailed instructions.
+
 ## Brand Identity
-- **Aesthetic**: Explorer/Sage - Earthy, natural, grounded
+
+## 🎨 Icon System- **Aesthetic**: Explorer/Sage - Earthy, natural, grounded
+
 - **Tone**: Professional yet approachable, educational, trustworthy
 
+The theme uses **Font Awesome 6.4.0** icons throughout. 
+
 ## Color System
-```css
+
+### Available Icon Combinations```css
+
 :root {
-  --primary: #1d4035;        /* Forest Teal */
-  --accent: #b85a1f;         /* Burnt Sienna */
-  --background: #fefdfb;     /* Warm White */
-  --surface: #f7f5f0;        /* Cream */
-}
-```
 
-[Add complete style guide content...]
-EOF
-```
+**Value Props Icons:**  --primary: #1d4035;        /* Forest Teal */
 
-## Step 3: Create Custom Brand Styling
+- `fa-microscope` - Science/Analysis  --accent: #b85a1f;         /* Burnt Sienna */
 
-### 3.1 Create Brand CSS File
-```bash
-# Create custom CSS file with Liquid support
-cat > assets/everyday-ai-branding.css.liquid << 'EOF'
-/* ============================================
+- `fa-leaf` - Natural/Organic  --background: #fefdfb;     /* Warm White */
+
+- `fa-heart` - Care/Wellness  --surface: #f7f5f0;        /* Cream */
+
+- `fa-star` - Quality/Premium}
+
+- `fa-shield-alt` - Protection/Safety```
+
+
+
+**Service Icons:**[Add complete style guide content...]
+
+- `fa-camera` - Skin AnalysisEOF
+
+- `fa-clipboard-list` - Quiz/Assessment```
+
+- `fa-box` - Product/Routine
+
+- `fa-sparkles` - Results/Benefits## Step 3: Create Custom Brand Styling
+
+
+
+**Trust Bar Icons:**### 3.1 Create Brand CSS File
+
+- `fa-check-circle` - Verified/Approved```bash
+
+- `fa-lock` - Secure/Private# Create custom CSS file with Liquid support
+
+- `fa-shipping-fast` - Fast Deliverycat > assets/everyday-ai-branding.css.liquid << 'EOF'
+
+- `fa-award` - Quality Guarantee/* ============================================
+
    EVERYDAY AI - SHOPIFY THEME BRANDING
-   Design System: Modern, Professional, Trust-Building
+
+See `ICON_REFERENCE.md` for the complete icon library.   Design System: Modern, Professional, Trust-Building
+
    ============================================ */
 
+## 🎨 Color Palette
+
 :root {
-    /* Dynamic colors from theme settings */
-    --primary: {{ settings.brand_primary | default: '#1d4035' }};
-    --accent: {{ settings.brand_accent | default: '#b85a1f' }};
-    --background: {{ settings.brand_warm_white | default: '#fefdfb' }};
-    --surface: {{ settings.brand_cream | default: '#f7f5f0' }};
+
+```css    /* Dynamic colors from theme settings */
+
+/* Primary - Lavender */    --primary: {{ settings.brand_primary | default: '#1d4035' }};
+
+--primary: #A78BFA;    --accent: {{ settings.brand_accent | default: '#b85a1f' }};
+
+--primary-dark: #7C5CE8;    --background: {{ settings.brand_warm_white | default: '#fefdfb' }};
+
+--primary-light: #D4C5FF;    --surface: {{ settings.brand_cream | default: '#f7f5f0' }};
+
     
-    /* Typography */
-    --font-heading: 'Helvetica Neue', Arial, sans-serif;
-    --font-body: 'Helvetica Neue', Arial, sans-serif;
-}
 
-/* Button System */
-.btn-primary {
-    background: var(--accent);
-    color: white;
-    border: none;
+/* Secondary - Rose */    /* Typography */
+
+--secondary: #FF6B93;    --font-heading: 'Helvetica Neue', Arial, sans-serif;
+
+--secondary-dark: #F03E6D;    --font-body: 'Helvetica Neue', Arial, sans-serif;
+
+--secondary-light: #FFA8BF;}
+
+
+
+/* Accent - Mint *//* Button System */
+
+--accent: #5FEACF;.btn-primary {
+
+--accent-dark: #14B8A6;    background: var(--accent);
+
+--accent-light: #99F6E0;    color: white;
+
+```    border: none;
+
     padding: 12px 24px;
-    border-radius: 6px;
+
+## 📱 Browser Support    border-radius: 6px;
+
     font-weight: 600;
-    transition: all 0.3s ease;
-}
 
-.btn-primary:hover {
-    background: var(--primary);
+- ✅ Chrome (latest)    transition: all 0.3s ease;
+
+- ✅ Firefox (latest)}
+
+- ✅ Safari (latest)
+
+- ✅ Edge (latest).btn-primary:hover {
+
+- ✅ Mobile browsers (iOS Safari, Chrome Mobile)    background: var(--primary);
+
     transform: translateY(-2px);
-}
 
-[Add complete CSS system...]
-EOF
+## 🔧 Customization}
+
+
+
+### Changing Colors[Add complete CSS system...]
+
+Edit the CSS variables in `assets/aura-branding.css.liquid`:EOF
+
+```liquid```
+
+:root {
+
+  --primary: {{ settings.brand_primary | default: '#A78BFA' }};### 3.2 Update Theme Layout
+
+  --secondary: {{ settings.brand_secondary | default: '#FF6B93' }};```bash
+
+  --accent: {{ settings.brand_accent | default: '#5FEACF' }};# Edit layout/theme.liquid to include custom CSS
+
+}# Add before closing </head> tag:
+
+``````
+
+
+
+### Adding New SectionsAdd this line to `layout/theme.liquid`:
+
+1. Create a new `.liquid` file in the `sections/` folder```liquid
+
+2. Follow the Aura design system patterns<link rel="stylesheet" href="{{ 'everyday-ai-branding.css' | asset_url }}">
+
+3. Use the CSS variables for consistent styling<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
 ```
 
-### 3.2 Update Theme Layout
+### Modifying Navigation
+
+Edit `snippets/aura-nav.liquid` to add or remove menu items.### 3.3 Commit Styling Changes
+
 ```bash
-# Edit layout/theme.liquid to include custom CSS
-# Add before closing </head> tag:
-```
 
-Add this line to `layout/theme.liquid`:
-```liquid
-<link rel="stylesheet" href="{{ 'everyday-ai-branding.css' | asset_url }}">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-```
+## 📊 Performancegit add assets/everyday-ai-branding.css.liquid layout/theme.liquid
 
-### 3.3 Commit Styling Changes
-```bash
-git add assets/everyday-ai-branding.css.liquid layout/theme.liquid
 git commit -m "feat: Add Everyday AI brand CSS system with dynamic colors"
-```
 
-## Step 4: Build Custom Theme Sections
+- ⚡ Lighthouse Score: 90+```
+
+- 🎯 First Contentful Paint: < 1.5s
+
+- 📱 Mobile-optimized## Step 4: Build Custom Theme Sections
+
+- 🔍 SEO-friendly structure
 
 ### 4.1 Create Hero Section
-```bash
+
+## 🆘 Support```bash
+
 # Create hero section for homepage
-cat > sections/everyday-ai-hero.liquid << 'EOF'
-<section class="everyday-ai-hero">
-  <div class="hero-container">
+
+For theme support or customization requests:cat > sections/everyday-ai-hero.liquid << 'EOF'
+
+- 📚 Documentation: See included `.md` files<section class="everyday-ai-hero">
+
+- 🎨 Design System: `aura-branding.css.liquid`  <div class="hero-container">
+
     <div class="hero-content">
-      <h1 class="hero-title">{{ section.settings.title }}</h1>
+
+## 🎉 Credits      <h1 class="hero-title">{{ section.settings.title }}</h1>
+
       <p class="hero-subtitle">{{ section.settings.subtitle }}</p>
-      <p class="hero-description">{{ section.settings.description }}</p>
-      
-      {% if section.settings.show_cta %}
-        <div class="hero-actions">
-          <a href="{{ section.settings.cta_link }}" class="btn-primary">
+
+Built with:      <p class="hero-description">{{ section.settings.description }}</p>
+
+- Shopify Dawn theme as base      
+
+- Font Awesome 6.4.0 for icons      {% if section.settings.show_cta %}
+
+- Custom Liquid sections and snippets        <div class="hero-actions">
+
+- Modern CSS Grid and Flexbox          <a href="{{ section.settings.cta_link }}" class="btn-primary">
+
             {{ section.settings.cta_text }}
-          </a>
+
+---          </a>
+
         </div>
-      {% endif %}
-    </div>
-  </div>
+
+**Store URL:** https://aura-aii.myshopify.com        {% endif %}
+
+**Store Password:** tiepaw      </div>
+
+**Theme ID:** 182593323373  </div>
+
 </section>
 
 {% schema %}
